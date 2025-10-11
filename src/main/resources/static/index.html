@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Lista de animes</title>
+</head>
+<body>
+    <h1>Lista de animes</h1>
+    <ul id="lista"></ul>
+
+    <h3>Agregar nuevo anime</h3>
+    <input id="nombre" placeholder="Nombre" type="text">
+    <input id="nocap" placeholder="N. Capitulos">
+    <button onclick="agregar()">Agregar</button>
+
+    <script>
+        const API = "http://localhost:8080/api/anime"
+
+        async function listar(){
+            const res = await fetch(API);
+            const data = await res.json();
+            const lista = document.getElementById("lista");
+            lista.innerHTML = data.map(a => `<li>${a.nombre} (${a.nocap})</li>`).join("");
+        }
+
+        async function agregar() {
+            const nombre = document.getElementById("nombre").value;
+            const nocap = document.getElementById("nocap").value;
+
+            await fetch(API, {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({ nombre,nocap })
+            });
+
+            listar();
+        }
+
+        listar();
+
+    </script>
+
+
+</body>
+</html>
+
+

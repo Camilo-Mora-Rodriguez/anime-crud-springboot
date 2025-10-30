@@ -10,8 +10,8 @@
     <ul id="lista"></ul>
 
     <h3>Agregar nuevo anime</h3>
-    <input id="nombre" placeholder="Nombre" type="text">
-    <input id="nocap" placeholder="N. Capitulos">
+    <label for="nombre"><input id="nombre" placeholder="Nombre"></label>
+    <label><input id="nocap" placeholder="N. Capitulos"></label>
     <button onclick="agregar()">Agregar</button>
 
     <script>
@@ -33,7 +33,6 @@
                 headers: {"Content-Type": "application/json"},
                 body: JSON.stringify({ nombre,nocap })
             });
-
             listar();
         }
 

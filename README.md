@@ -26,7 +26,7 @@ persistencia en PostgreSQL y un frontend sencillo con HTML, CSS y JavaScript.
 - Consumo de API REST mediante Fetch.
 
 <p align="center">
-    <img src="screenshots/app.png.png" alt="Interfaz del proyecto" width="650">
+    <img src="screenshots/app.png" alt="Interfaz del proyecto" width="650">
 </p>
 
 ## Estado del proyecto

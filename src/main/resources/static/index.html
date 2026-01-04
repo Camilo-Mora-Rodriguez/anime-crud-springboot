@@ -4,15 +4,26 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Lista de animes</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <h1>Lista de animes</h1>
-    <ul id="lista"></ul>
 
-    <h3>Agregar nuevo anime</h3>
-    <label for="nombre"><input id="nombre" placeholder="Nombre"></label>
-    <label><input id="nocap" placeholder="N. Capitulos"></label>
-    <button onclick="agregar()">Agregar</button>
+    <div class="container">
+        <h1 id="titulo">Lista de animes</h1>
+
+        <div id="formulario" class="form-box">
+            <h3>Agregar nuevo anime</h3>
+            <label for="nombre"><input id="nombre" placeholder="Nombre"></label>
+            <label><input id="nocap" placeholder="N. Capitulos"></label>
+            <button onclick="agregar()">Agregar</button>
+        </div>
+        
+        <ul id="lista"></ul>
+
+    </div>
+
+    <button id="btnTop" onclick="volverArriba()">⬆</button>
+ 
 
     <script>
         const API = "http://localhost:8080/api/anime"
@@ -21,17 +32,70 @@
             const res = await fetch(API);
             const data = await res.json();
             const lista = document.getElementById("lista");
-            lista.innerHTML = data.map(a => `<li>${a.nombre} (${a.nocap})</li>`).join("");
+
+            lista.innerHTML = data.map(a => `
+            <li>
+                ${a.nombre} (${a.nocap})
+                <button onclick="eliminar(${a.id})">Eliminar</button>
+                <button onclick="editar(${a.id}, '${a.nombre}', '${a.nocap}')">Editar</button>
+            </li>`).join("");
+        }
+
+        const btnTop = document.getElementById("btnTop");
+        const titulo = document.getElementById("titulo");
+        const formulario = document.getElementById("formulario");
+
+        let oculto = false;
+
+        window.addEventListener("scroll", function() {
+            if (window.scrollY > 300 && !oculto) {
+                btnTop.style.display = "block";
+                titulo.style.opacity ="0";
+                formulario.style.opacity = "0";
+                oculto = true;
+            } else if (window.scrollY <= 300 && oculto) {
+                btnTop.style.display = "none";
+                titulo.style.opacity = "1";
+                formulario.style.opacity = "1";
+                oculto = false;
+            }
+        });
+
+        function volverArriba() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         async function agregar() {
             const nombre = document.getElementById("nombre").value;
             const nocap = document.getElementById("nocap").value;
 
-            await fetch(API, {
+            if(window.animeEditId){
+                await fetch(`${API}/${window.animeEditId}`, {
+                    method: "PUT",
+                    headers: {"Content-Type": "application/json"},
+                    body: JSON.stringify({ nombre,nocap })
+                });
+                window.animeEditId = null;
+            }else{
+                await fetch(API, {
                 method: "POST",
                 headers: {"Content-Type": "application/json"},
                 body: JSON.stringify({ nombre,nocap })
+            });
+            }
+            listar();
+        }
+
+        function editar(id, nombre, nocap) {
+            document.getElementById("nombre").value = nombre;
+            document.getElementById("nocap").value = nocap;
+
+            window.animeEditId = id;
+        }
+
+        async function eliminar(id) {
+            await fetch(`${API}/${id}`, {
+                method: "DELETE"
             });
             listar();
         }

@@ -1,0 +1,126 @@
+:root {
+    --primary-color: #A491FF;
+    --secondary-color: #7B8AED;
+    --accent: #7DC2FF;
+    --bg: #f6f7fb;
+    --text: #2e2e2e;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    padding: 40px;
+}
+
+h1{
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.form-box{
+    background-color: white;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.8);
+}
+
+.form-box input{
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+h3{
+    margin-top: 30px;
+    margin-bottom: 10px;
+    color: var(--secondary-color);
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    max-width: 500px;
+    margin-top: 10px;
+}   
+
+li {
+    background-color: white;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    border-left: 5px solid var(--accent);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 6px;
+}
+
+input {
+    padding: 8px 10px;
+    margin-right: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    outline: none;
+}
+
+input:focus {
+    border-color: var(--secondary-color);
+}
+
+button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+button:hover {
+    background-color: var(--secondary-color);
+}
+
+button:nth-child(1) {
+    margin-left: 10px;
+    align-items: center;
+    align-content: center;
+}
+
+#btnTop{
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: var(--secondary-color);
+    color: white;
+    border: none;
+    padding: 12px 14px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: none;
+    font-size: 18px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+}
+
+#btnTop:hover{
+    background-color: var(--primary-color);
+}
+
+#titulo,
+#formulario {
+    transition: opacity 0.3s ease;
+}   

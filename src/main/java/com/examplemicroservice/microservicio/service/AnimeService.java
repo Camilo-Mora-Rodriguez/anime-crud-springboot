@@ -19,16 +19,32 @@ public class AnimeService {
         return repo.findAll();
     }
 
-    public Anime guardar(Anime anime) {
-        return repo.save(anime);
+    public Anime guardar(Anime nombre) {
+
+        if (nombre == null) {
+            throw new IllegalArgumentException("El nombre no puede ser nulo");
+        }
+
+        return repo.save(nombre);
     }
 
     public Anime buscarPorId(Long id) {
+
+        if (id == null) {
+            throw new IllegalArgumentException("El ID no puede ser nulo");
+        }
+
         return repo.findById(id).
                 orElseThrow(() -> new RuntimeException("Anime no encontrado"));
     }
 
     public void eliminar(Long id) {
+
+        if (id == null) {
+            throw new IllegalArgumentException("El ID no puede ser nulo");
+        }
+
         repo.deleteById(id);
     }
 }
+
